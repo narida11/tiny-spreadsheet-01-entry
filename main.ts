@@ -3,7 +3,7 @@ const I=process.env.MAKEFUN_INPUT_DIR??'/input',O=process.env.MAKEFUN_OUTPUT_DIR
 const DV='#DIV/0!',VL='#VALUE!',RF='#REF!',NM='#NAME?',NA='#N/A',NU='#NUM!',CC='#CIRC!';
 const iE=v=>typeof v==='string'&&v[0]==='#',fin=x=>Number.isFinite(x)?x:NU,fl=Math.floor;
 const TOK=/\s*(?:(\d+(?:\.\d+)?)|("(?:[^"]|"")*")|(\$?[A-Z]\$?[1-9]\d{0,2}(?::\$?[A-Z]\$?[1-9]\d{0,2})?)|([A-Za-z_][A-Za-z0-9_.]*)|(<>|<=|>=|[-+*/^&=<>%(),]))/y;
-const dy=(y,m,d)=>{y-=m<=2?1:0;const e=fl(y/400),o=y-e*400;return e*146097+o*365+fl(o/4)-fl(o/100)+fl((153*(m+(m>2?-3:9))+2)/5)+d-719469;};
+const dy=(y,m,d)=>{y-=m<=2?1:0;const e=fl(y/400),o=y-e*400;return e*146097+o*365+fl(o/4)-fl(o/100)+fl((153*(m+(m>2?-3:9))+2)/5)+d-1-719468;};
 const cv=z=>{let y=1970+fl(z/365.2425),m=1;while(dy(y+1,1,1)<=z)y++;while(dy(y,1,1)>z)y--;while(m<12&&dy(y,m+1,1)<=z)m++;return[y,m,z-dy(y,m,1)+1];};
 const P={'=':1,'<>':1,'<':1,'>':1,'<=':1,'>=':1,'&':2,'+':3,'-':3,'*':4,'/':4,'^':5};
 function parse(src){
@@ -46,7 +46,7 @@ M.set(r*32+c,x);
 const V=(c,r)=>{const x=M.get(r*32+c);if(!x)return null;if(!x.ast)return x.v;if(x.v!==undefined)return x.v;if(x.ci)return CC;if(x.bsy)return CC;x.bsy=1;const v=ev(x.ast);x.v=v===null?0:v;return x.v;};
 const NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
 const N=v=>{if(typeof v==='number')return v;if(v===null)return 0;if(typeof v==='boolean')return v?1:0;if(v[0]==='#')return v;const m=NR.exec(v);return m?(m[2]?+m[1]/100:+m[1]):VL;};
-const T=v=>{if(v===null)return'';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number')return String(Number(v.toPrecision(15)));return v;};
+const T=v=>{if(v===null)return'';if(typeof v==='boolean')return v?'TRUE':'FALSE';if(typeof v==='number')return''+Number(v.toPrecision(15));return v;};
 const B=v=>{if(typeof v==='boolean')return v;if(v===null)return false;if(typeof v==='number')return v!==0;if(v[0]==='#')return v;const u=v.toUpperCase();return u==='TRUE'?true:u==='FALSE'?false:VL;};
 const rk=v=>typeof v==='number'?0:typeof v==='string'?1:2;
 const ord=(a,b)=>{const ra=rk(a),rb=rk(b);if(ra!==rb)return ra<rb?-1:1;if(ra===1){const x=a.toLowerCase(),y=b.toLowerCase();return x<y?-1:x>y?1:0;}return a<b?-1:a>b?1:0;};
